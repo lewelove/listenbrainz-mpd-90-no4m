@@ -4,8 +4,8 @@ A fork of ListenBrainz [submission client](https://codeberg.org/elomatreb/listen
 
 ## Logic Changes
 
- - Srcobble completion requirement of 50% song's length has been extended to 90%
- - Srcobble completion requirement of 4 minutes was removed
+ - Scrobble completion requirement has been increased from 50% to **90%** of the track length
+ - The maximum required listen time of **4 minutes has been removed** (raised beyond any practical sense).
 
 ## Features
 
