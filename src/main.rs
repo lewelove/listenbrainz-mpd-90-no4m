@@ -40,7 +40,7 @@ use crate::{
 /// The maximum time you have to listen to a song before it will count as a
 /// listen. Set to 4 minutes as per the recommendations in the ListenBrainz
 /// documentation.
-const MAX_REQUIRED_LISTEN_TIME: Duration = Duration::from_secs(4 * 60);
+const MAX_REQUIRED_LISTEN_TIME: Duration = Duration::from_secs(24 * 3600);
 
 /// Name of the client-to-client channel used to send ListenBrainz feedback
 /// commands.
@@ -531,7 +531,7 @@ fn required_time_for_song(song: Option<&SongInQueue>) -> Duration {
         if let Some(song_duration) = s.song.duration {
             // A song counts as listened if either half its duration or
             // MAX_REQUIRED_LISTEN_TIME, whichever is lower, was listened to
-            cmp::min(song_duration / 2, MAX_REQUIRED_LISTEN_TIME)
+            cmp::min(song_duration * 9 / 10, MAX_REQUIRED_LISTEN_TIME)
         } else {
             warn!("song with unknown duration, assuming 4 minutes listen time");
             MAX_REQUIRED_LISTEN_TIME
